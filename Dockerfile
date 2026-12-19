@@ -22,6 +22,7 @@ COPY --from=builder /app/pnpm-workspace.yaml /app/pnpm-workspace.yaml
 COPY --from=builder /app/.npmrc /app/.npmrc
 
 RUN pnpm install --frozen-lockfile --prod
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 EXPOSE 3000
 ENV HOST=0.0.0.0
